@@ -3,7 +3,7 @@ return {
     "mbbill/undotree",
     cmd = { "UndotreeToggle", "UndotreeShow" },
     keys = {
-      { "<leader>u", "<cmd>UndotreeToggle<CR>" },
+      { "<leader>u", "<cmd>UndotreeToggle<CR>", desc = "Undotree toggle" },
     },
     config = function()
       vim.g.undotree_WindowLayout = 2

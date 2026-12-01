@@ -5,11 +5,11 @@ return {
 	keys = {
 
 		--{ '<leader>t',     '<cmd>:1ToggleTerm direction=float<CR>',              mode = { 'n', 't' } },
-		{ 'gt',     '<cmd>:2ToggleTerm direction=horizontal size=20<CR>', mode = { 'n', 't' } },
-		{ 'gT',     '<cmd>:3ToggleTerm direction=vertical size=100<CR>',  mode = { 'n', 't' } },
+		{ 'gt',     '<cmd>:2ToggleTerm direction=horizontal size=20<CR>', mode = { 'n', 't' }, desc = "toggle bottom terminal" },
+		{ 'gT',     '<cmd>:3ToggleTerm direction=vertical size=100<CR>',  mode = { 'n', 't' }, desc = "toggle right terminal" },
 		--{ '<leader>T',     '<cmd>:4ToggleTerm direction=float<CR>',              mode = { 'n', 't' } },
-		{ '<leader>gl', function() end,                                       mode = { 'n', } },
-		{ '<leader>fr', function() end,                                       mode = { 'n', } },
+		{ '<leader>gl', function() end,                                       mode = { 'n', }, desc = "LazyGit" },
+		{ '<leader>Fr', function() end,                                       mode = { 'n', }, desc = "Find and replace" },
 	},
 	version = "*",
 	config = function()
