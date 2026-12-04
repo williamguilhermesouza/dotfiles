@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+
+if [ -z "$DEV_ENV" ]; then
+    echo "env var DEV_ENV needs to be present"
+    exit 1
+fi
+
+echo "Removing old starship configs"
+rm -rf ~/.config/starship.toml
+echo "Copying $DEV_ENV/config/starship.toml to ~/.config/starship/starship.toml"
+cp  $DEV_ENV/config/starship/starship.toml ~/.config/starship.toml
