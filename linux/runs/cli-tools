@@ -6,4 +6,7 @@ sudo apt install -y \
     ripgrep \
     jq \
     tidy \
-    bat
+    bat \
+    zoxide \
+    eza \
+    yt-dlp
