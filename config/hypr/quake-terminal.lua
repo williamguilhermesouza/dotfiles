@@ -107,7 +107,7 @@ local function setup(terminal)
         follow = false,
     }))
 
-    hl.on("workspace.special_active", function(workspace, monitor)
+    hl.on("workspace.active", function(workspace, monitor)
         if workspace and workspace.name == CONSOLE then
             refit(monitor)
             launch_if_empty(workspace, terminal)
