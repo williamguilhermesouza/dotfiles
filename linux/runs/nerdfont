@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+FONT_DIR="$HOME/.local/share/fonts/JetBrainsMonoNerd"
+
+echo "Installing JetBrainsMono Nerd Font..."
+
+sudo apt install -y curl tar fontconfig
+
+TEMP_DIR=$(mktemp -d)
+trap 'rm -rf "$TEMP_DIR"' EXIT
+
+# Download official Nerd Font release
+curl -fL \
+  https://github.com/ryanoasis/nerd-fonts/releases/latest/download/JetBrainsMono.tar.xz \
+  -o "$TEMP_DIR/JetBrainsMono.tar.xz"
+
+# Extract fonts
+mkdir -p "$FONT_DIR"
+tar -xf "$TEMP_DIR/JetBrainsMono.tar.xz" -C "$FONT_DIR"
+
+# Refresh font cache
+fc-cache -f
+
+echo "Installation completed!"
+echo
+echo "Available JetBrains Nerd Font families:"
+fc-list : family | sort -u | grep -i "JetBrainsMono Nerd"
+
