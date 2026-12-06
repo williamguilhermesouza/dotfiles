@@ -95,14 +95,14 @@ local function recount()
     end
 end
 
-local function setup(terminal)
+local function setup(terminal, mainMod)
     hl.config({ decoration = { dim_special = 0.6 } })
 
     cover(0, 0)
     fit(console_monitor())
 
-    hl.bind("SUPER + grave", hl.dsp.workspace.toggle_special("qconsole"))
-    hl.bind("SUPER + SHIFT + grave", hl.dsp.window.move({
+    hl.bind(mainMod .. " + grave", hl.dsp.workspace.toggle_special("qconsole"))
+    hl.bind(mainMod .. " + SHIFT + grave", hl.dsp.window.move({
         workspace = CONSOLE,
         follow = false,
     }))
