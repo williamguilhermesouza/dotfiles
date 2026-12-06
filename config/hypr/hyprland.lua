@@ -282,13 +282,13 @@ local shiftMod = mainMod .. " + SHIFT"
 local ctrlMod = mainMod .. " + CTRL"
 
 -- Example binds, see https://wiki.hypr.land/Configuring/Basics/Binds/ for more
+
 hl.bind(mainMod .. " + RETURN", hl.dsp.exec_cmd(terminal))
-local closeWindowBind = hl.bind(mainMod .. " + W", hl.dsp.window.close())
--- closeWindowBind:set_enabled(false)
+hl.bind(mainMod .. " + W", hl.dsp.window.close())
 hl.bind(shiftMod .. " + E", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + T", hl.dsp.window.float({ action = "toggle" }))
-hl.bind("SUPER + SPACE", hl.dsp.exec_cmd(menu))
+hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + V", hl.dsp.layout("togglesplit"))    -- dwindle only
 
@@ -314,9 +314,9 @@ hl.bind(shiftMod .. " + j", hl.dsp.window.move({ direction = "down" }))
 hl.bind(shiftMod .. " + O", hl.dsp.exec_cmd(obsidian))
 hl.bind(shiftMod .. " + RETURN", hl.dsp.exec_cmd(chrome))
 hl.bind(shiftMod .. " + W", hl.dsp.exec_cmd(reloadWaybar))
-hl.bind(shiftMod .. " + Y", hl.dsp.exec_cmd(chromium .. " --app=https://youtube.com/"))
+hl.bind(shiftMod .. " + V", hl.dsp.exec_cmd(chromium .. " --app=https://youtube.com/"))
 hl.bind(ctrlMod .. " + RETURN", hl.dsp.exec_cmd(terminal .. " start -- herdr"))
-hl.bind("SHIFT + ALT + M", hl.dsp.exec_cmd(terminal .. " start -- sh -lc '" .. cliampLaunch .. "'"))
+hl.bind(shiftMod .. " + M", hl.dsp.exec_cmd(terminal .. " start -- sh -lc '" .. cliampLaunch .. "'"))
 -- hl.bind("SUPER + ALT + RETURN", hl.dsp.exec_cmd(terminal .. " tmux"))
 
 -- keyboard

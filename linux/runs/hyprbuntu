@@ -1,9 +1,18 @@
 #!/usr/bin/env bash
+set -euo pipefail
+
 HYPRBUNTU_SETUP_PATH="$HOME/.local/bin"
+SCRIPT="$HYPRBUNTU_SETUP_PATH/hyprbuntu.sh"
+
 mkdir -p "$HYPRBUNTU_SETUP_PATH"
-curl -o "$HYPRBUNTU_SETUP_PATH/setup-hyprbuntu.sh" "https://gitlab.com/kralos/hyprbuntu/-/raw/main/setup-hyprbuntu.sh"
-#############################################
-# Read the source like a responsible person #
-#############################################
-chmod ugo+x "$HYPRBUNTU_SETUP_PATH/setup-hyprbuntu.sh"
-"$HYPRBUNTU_SETUP_PATH/setup-hyprbuntu.sh"
+
+curl --fail --location --show-error \
+    --output "$SCRIPT" \
+    "https://gitlab.com/kralos/hyprbuntu/-/raw/main/hyprbuntu.sh"
+
+chmod ugo+x "$SCRIPT"
+
+# Verify that the downloaded file is actually a shell script.
+head -n 1 "$SCRIPT" | grep -q '^#!/usr/bin/env bash$'
+
+"$SCRIPT"
