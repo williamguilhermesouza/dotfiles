@@ -100,14 +100,13 @@ source $ZSH/oh-my-zsh.sh
 # alias zshconfig="mate ~/.zshrc"
 # alias ohmyzsh="mate ~/.oh-my-zsh"
 SPACESHIP_PROMPT_ORDER=(
-  user          # Username section
+  # user          # Username section
   dir           # Current directory section
   host          # Hostname section
   git           # Git section (git_branch + git_status)
-  hg            # Mercurial section (hg_branch  + hg_status)
+  # hg            # Mercurial section (hg_branch  + hg_status)
   exec_time     # Execution time
   line_sep      # Line break
-  #vi_mode       # Vi-mode indicator
   jobs          # Background jobs indicator
   exit_code     # Exit code section
   char          # Prompt character
@@ -117,19 +116,23 @@ SPACESHIP_PROMPT_ADD_NEWLINE=false
 SPACESHIP_CHAR_SYMBOL="❯"
 SPACESHIP_CHAR_SUFFIX=" "
 
-export PATH=/home/bill/.zinit/polaris/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/usr/local/go/bin:/usr/local/go/bin:/home/bill/.cargo/bin:/home/bill/.local/bin:/home/bill/.config/composer/vendor/bin:/home/bill/Rider/bin
+# Add directory to PATH only if it exists
+add_to_path() {
+    [[ -d "$1" ]] && PATH="$1:$PATH"
+}
 
-# pnpm
-export PNPM_HOME="/home/bill/.local/share/pnpm"
-case ":$PATH:" in
-  *":$PNPM_HOME:"*) ;;
-  *) export PATH="$PNPM_HOME:$PATH" ;;
-esac
-# pnpm end
+#zinit
+add_to_path "$HOME/.zinit/polaris/bin"
 
-export PATH=$PATH:$HOME/.local/opt/go/bin
-export PATH=$PATH:$HOME/go/bin
-export PATH=$PATH:$HOME/.local/scripts
+# rust cargo
+add_to_path "$HOME/.cargo/bin"
+
+# golang
+add_to_path "$HOME/.local/opt/go/bin"
+add_to_path "$HOME/go/bin"
+
+# custom paths
+add_to_path "$HOME/.local/scripts"
 export DEV_ENV=/home/bill/personal/dotfiles
 
 ### Added by Zinit's installer
@@ -162,3 +165,7 @@ zinit light zsh-users/zsh-completions
 export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+
+# >>> Codex installer >>>
+export PATH="/home/bill/.local/bin:$PATH"
+# <<< Codex installer <<<

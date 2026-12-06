@@ -39,8 +39,14 @@ hl.monitor({
 ---- MY PROGRAMS ----
 ---------------------
 
+local terminalArgs = {
+    foot = "-e",
+    wezterm = "start --",
+}
+
 -- Set programs that you use
-local terminal    = "wezterm"
+local terminal    = "foot"
+local terminalExec = terminalArgs[terminal] or ""
 local fileManager = "nautilus"
 local menu        = "hyprlauncher --toggle"
 local obsidian    = "obsidian"
@@ -315,9 +321,10 @@ hl.bind(shiftMod .. " + O", hl.dsp.exec_cmd(obsidian))
 hl.bind(shiftMod .. " + RETURN", hl.dsp.exec_cmd(chrome))
 hl.bind(shiftMod .. " + W", hl.dsp.exec_cmd(reloadWaybar))
 hl.bind(shiftMod .. " + V", hl.dsp.exec_cmd(chromium .. " --app=https://youtube.com/"))
-hl.bind(ctrlMod .. " + RETURN", hl.dsp.exec_cmd(terminal .. " start -- herdr"))
-hl.bind(shiftMod .. " + M", hl.dsp.exec_cmd(terminal .. " start -- sh -lc '" .. cliampLaunch .. "'"))
-hl.bind("SUPER + ALT + RETURN", hl.dsp.exec_cmd(terminal .. " start -- tmux"))
+
+hl.bind(ctrlMod .. " + RETURN", hl.dsp.exec_cmd(terminal .. " " .. terminalExec .." /home/bill/.local/bin/herdr"))
+hl.bind(shiftMod .. " + M", hl.dsp.exec_cmd(terminal .. " " .. terminalExec .. " sh -lc '" .. cliampLaunch .. "'"))
+hl.bind("SUPER + ALT + RETURN", hl.dsp.exec_cmd(terminal .. " " .. terminalExec .. " tmux"))
 
 -- keyboard
 hl.bind("SUPER + L", hl.dsp.exec_cmd(keyboardToggle))
