@@ -7,5 +7,5 @@ fi
 
 echo "Removing old starship configs"
 rm -rf ~/.config/starship.toml
-echo "Copying $DEV_ENV/config/starship.toml to ~/.config/starship/starship.toml"
+echo "Copying $DEV_ENV/config/starship/starship.toml to ~/.config/starship.toml"
 cp  $DEV_ENV/config/starship/starship.toml ~/.config/starship.toml
