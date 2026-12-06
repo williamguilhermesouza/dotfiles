@@ -31,5 +31,5 @@ hl.bind("SHIFT + PRINT",
 
 -- Hyprlock
 
-hl.bind("SUPER + L",
-    hl.dsp.exec_cmd("hyprlock"))
+-- hl.bind("SUPER + L",
+--     hl.dsp.exec_cmd("hyprlock"))

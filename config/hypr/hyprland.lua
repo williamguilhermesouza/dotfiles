@@ -246,7 +246,7 @@ hl.config({
         kb_layout  = "us,br",
         kb_variant = ",abnt2",
         kb_model   = "",
-        kb_options = "grp:alt_shift_toggle",
+        kb_options = "",
         kb_rules   = "",
 
         follow_mouse = 1,
@@ -279,15 +279,16 @@ hl.device({
 
 local mainMod = "ALT" -- Sets "Windows" key as main modifier
 local shiftMod = mainMod .. " + SHIFT"
+local ctrlMod = mainMod .. " + CTRL"
 
 -- Example binds, see https://wiki.hypr.land/Configuring/Basics/Binds/ for more
-hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(terminal))
+hl.bind(mainMod .. " + RETURN", hl.dsp.exec_cmd(terminal))
 local closeWindowBind = hl.bind(mainMod .. " + W", hl.dsp.window.close())
 -- closeWindowBind:set_enabled(false)
 hl.bind(shiftMod .. " + E", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + T", hl.dsp.window.float({ action = "toggle" }))
-hl.bind(mainMod .. " + RETURN", hl.dsp.exec_cmd(menu))
+hl.bind("SUPER + SPACE", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + V", hl.dsp.layout("togglesplit"))    -- dwindle only
 
@@ -313,12 +314,13 @@ hl.bind(shiftMod .. " + j", hl.dsp.window.move({ direction = "down" }))
 hl.bind(shiftMod .. " + O", hl.dsp.exec_cmd(obsidian))
 hl.bind(shiftMod .. " + RETURN", hl.dsp.exec_cmd(chrome))
 hl.bind(shiftMod .. " + W", hl.dsp.exec_cmd(reloadWaybar))
-hl.bind("SUPER + SHIFT + Y", hl.dsp.exec_cmd(chromium .. " --app=https://youtube.com/"))
-hl.bind("SUPER + CTRL + RETURN", hl.dsp.exec_cmd(terminal .. " start -- herdr"))
-hl.bind("SUPER + SHIFT + ALT + M", hl.dsp.exec_cmd(terminal .. " start -- sh -lc '" .. cliampLaunch .. "'"))
+hl.bind(shiftMod .. " + Y", hl.dsp.exec_cmd(chromium .. " --app=https://youtube.com/"))
+hl.bind(ctrlMod .. " + RETURN", hl.dsp.exec_cmd(terminal .. " start -- herdr"))
+hl.bind("SHIFT + ALT + M", hl.dsp.exec_cmd(terminal .. " start -- sh -lc '" .. cliampLaunch .. "'"))
+-- hl.bind("SUPER + ALT + RETURN", hl.dsp.exec_cmd(terminal .. " tmux"))
 
 -- keyboard
-hl.bind("SUPER + SPACE", hl.dsp.exec_cmd(keyboardToggle))
+hl.bind("SUPER + L", hl.dsp.exec_cmd(keyboardToggle))
 
 -- Switch to a submap called `resize`.
 -- hl.bind("ALT + R", hl.dsp.submap("resize"))
@@ -350,6 +352,7 @@ hl.bind(shiftMod .. " + y", hl.dsp.workspace.move({ monitor = "l" }))
 hl.bind(shiftMod .. " + o", hl.dsp.workspace.move({ monitor = "r" }))
 hl.bind(shiftMod .. " + i", hl.dsp.workspace.move({ monitor = "u" }))
 hl.bind(shiftMod .. " + u", hl.dsp.workspace.move({ monitor = "d" }))
+
 -- Each monitor owns a block of ten workspaces. The helper maps the digit to
 -- the same slot on whichever monitor is focused.
 for i = 1, 10 do
