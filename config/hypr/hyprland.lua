@@ -317,7 +317,7 @@ hl.bind(shiftMod .. " + W", hl.dsp.exec_cmd(reloadWaybar))
 hl.bind(shiftMod .. " + V", hl.dsp.exec_cmd(chromium .. " --app=https://youtube.com/"))
 hl.bind(ctrlMod .. " + RETURN", hl.dsp.exec_cmd(terminal .. " start -- herdr"))
 hl.bind(shiftMod .. " + M", hl.dsp.exec_cmd(terminal .. " start -- sh -lc '" .. cliampLaunch .. "'"))
--- hl.bind("SUPER + ALT + RETURN", hl.dsp.exec_cmd(terminal .. " tmux"))
+hl.bind("SUPER + ALT + RETURN", hl.dsp.exec_cmd(terminal .. " start -- tmux"))
 
 -- keyboard
 hl.bind("SUPER + L", hl.dsp.exec_cmd(keyboardToggle))
