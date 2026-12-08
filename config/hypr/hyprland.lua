@@ -55,7 +55,7 @@ local chromium    = "chromium"
 local cliampPlaylist = '$HOME/Music/cliamp/Omarchy/omarchy-community.m3u'
 local cliampLaunch = 'if [ -s "' .. cliampPlaylist .. '" ]; then exec cliamp "' .. cliampPlaylist .. '"; else exec cliamp; fi'
 
-local reloadWaybar = "pkill waybar; waybar"
+local reloadQuickshell = "pkill quickshell; quickshell"
 local keyboardToggle = "hyprctl switchxkblayout current next"
 local monitorWorkspaces = require("monitor-workspaces")
 
@@ -72,7 +72,7 @@ local monitorWorkspaces = require("monitor-workspaces")
 hl.on("hyprland.start", function () 
 --   hl.exec_cmd(terminal)
 --   hl.exec_cmd("nm-applet")
-    hl.exec_cmd("pkill waybar; waybar")
+    hl.exec_cmd("pkill quickshell; quickshell")
     hl.exec_cmd("pkill hyprpaper; hyprpaper")
     hl.exec_cmd("hypridle")
 end)
@@ -319,7 +319,7 @@ hl.bind(shiftMod .. " + j", hl.dsp.window.move({ direction = "down" }))
 -- custom apps
 hl.bind(shiftMod .. " + O", hl.dsp.exec_cmd(obsidian))
 hl.bind(shiftMod .. " + RETURN", hl.dsp.exec_cmd(chrome))
-hl.bind(shiftMod .. " + W", hl.dsp.exec_cmd(reloadWaybar))
+hl.bind(shiftMod .. " + W", hl.dsp.exec_cmd(reloadQuickshell))
 hl.bind(shiftMod .. " + V", hl.dsp.exec_cmd(chromium .. " --app=https://youtube.com/"))
 
 hl.bind(ctrlMod .. " + RETURN", hl.dsp.exec_cmd(terminal .. " " .. terminalExec .." /home/bill/.local/bin/herdr"))
